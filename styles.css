@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Sansation", sans-serif;
+}
+
+html, body{
+    height: 400vh;
+    width: 100vw;
+    background: #111;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+h1{
+    text-transform: uppercase;
+    font-size: 225px;
+    font-weight: 400;
+    line-height: 0.85;
+}
+
+a,p{
+    text-decoration: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 0.9;
+}
+
+
+.model{
+    position: fixed;
+    z-index: 2;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    padding: 2em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a{
+    text-transform: uppercase;
+    color: #c31a1a;
+}
+
+section{
+    width: 100vw;
+    height: 100vh;
+}
+
+.intro{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1em;
+}
+
+.intro-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 20px 0; /* Ajuste l'espacement pour correspondre au style précédent */
+}
+
+.header-row{
+    display: flex;
+    justify-content: center;
+    gap: 12em;
+    align-items: center;
+}
+
+.header-row p{
+    text-transform: uppercase;
+    width: 20%;
+}
+
+.archive{
+    height: 200vh;
+    display: flex;
+    flex-direction: column;
+    gap: 3em;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.archive-header p{
+    font-family: 'Courier New', Courier, monospace;
+    font-style: italic;
+}
+
+.archive h2{
+    font-size: 120px;
+    font-weight: 300;
+    color: #4f4f4f;
+}
+
+.archive-info{
+    width: 100%;
+    padding: 1em;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.archive-info p{
+    text-transform: uppercase;
+    color: #4f4f4f;
+}
+
+.outro{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6em 2em 2em 2em;
+}
+
+.outro-copy h2{
+    width: 75%;
+    text-transform: uppercase;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 0.5em;
+}
+
+.outro-copy h2 .line{
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    overflow: hidden;
+    display: block;
+}
+
+.outro-copy h2 .line span{
+    position: relative;
+    will-change: transform;
+    display: flex;
+    transform: translateY(70px);
+}
+
+.outro-copy p{
+    display: flex;
+    margin: 1em 0;
+    width: 2em;
+    text-transform: uppercase;
+}
+
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-transform: uppercase;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth[data-lenis-prevent]{
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: clip;    
+}
+
+.lenis.lenis-smooth inframe{
+    pointer-events: none;
+}
+
+.nav-logo {
+    height: 40px; /* Taille fixe pour garder l'image petite */
+    width: auto; /* Conserve les proportions de l'image */
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px; /* Espacement entre l'image et le lien */
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: #1a1a1a;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border-radius: 15px;
+    padding: 30px;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    position: relative; /* Crée un contexte d'empilement pour le body */
+    z-index: 1; /* Définit un z-index inférieur pour le contenu principal */
+}
+
+.model {
+    z-index: 2; /* Assurez-vous que l'animation reste derrière le pop-up */
+}
+
+.popup-content {
+    width: 400px;
+    color: white;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.popup-header h2 {
+    font-size: 24px;
+    color: white;
+}
+
+#close-popup {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+#close-popup:hover {
+    transform: rotate(90deg);
+}
+
+.contact-form .form-group {
+    margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #c31a1a;
+    outline: none;
+    background: rgba(255,255,255,0.15);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #c31a1a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #e62020;
+    transform: translateY(-2px);
+}
+
+.contact-info {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-info p {
+    color: #888;
+    margin: 5px 0;
+}
+
+.contact-info span {
+    color: white;
+}
+
+.popup.visible {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden {
+    display: none;
+}
